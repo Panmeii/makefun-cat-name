@@ -80,5 +80,23 @@ if (text !== text.trim()) {
   fail("entry has leading or trailing whitespace");
 }
 
+// 8. Parent revision: the name must come before the reason — "Her name
+// is X, because ..." — so the line reads as a name first, story second,
+// not a story that happens to mention a name.
+if (text.search(/toast/i) > text.search(/\bbecause\b/i)) {
+  fail("the cat's name must come before the reason");
+}
+
+// 9. Parent revision: the line is one finished sentence, so it must end
+// with a full stop.
+if (!text.endsWith(".")) {
+  fail("entry does not end with a full stop");
+}
+
+// 10. Parent revision: no control characters (tabs, etc.) may sneak in.
+if (/[\u0000-\u001f]/.test(text)) {
+  fail("entry contains control characters");
+}
+
 console.log(`wrote ${outPath} (${text.length} chars, 1 line)`);
 console.log(text);
